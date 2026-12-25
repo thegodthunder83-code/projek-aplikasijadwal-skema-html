@@ -5815,5 +5815,17 @@ show(CUR);
 kdList = (f => () => { kd().list.forEach(e => { if (e.jenis === "Upacara") e.jenis = "Peringatan Hari Besar"; }); return f(); })(kdList);
 show(CUR);
 </script>
+<script>
+/* V39: tombol Batalkan bisa ditutup dan hilang sendiri */
+tombolBatal = (function (f) {
+  let jeda;
+  return function () {
+    f(); const b = $("#batal-btn"); clearTimeout(jeda); if (!JEJAK.length) return;
+    b.insertAdjacentHTML("beforeend", `<span role="button" title="Tutup" aria-label="Tutup" style="margin-left:12px;padding:0 4px;font-weight:700">×</span>`);
+    b.lastElementChild.onclick = e => { e.stopPropagation(); b.style.display = "none"; };
+    jeda = setTimeout(() => { b.style.display = "none"; }, 10000);
+  };
+})(tombolBatal);
+</script>
 </body>
 </html>
